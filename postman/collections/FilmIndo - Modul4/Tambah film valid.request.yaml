@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:3000/api/film
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "judul":"Siksa Kubur",
+        "genre":"Horor",
+        "tahun":2024,
+        "durasiMenit":117
+    }
+order: 3000

@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:3000/api/film
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "judul":"",
+        "genre":"Drama",
+        "tahun":1900,
+        "durasiMenit":0
+    }
+order: 4000
