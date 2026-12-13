@@ -1,0 +1,18 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Book {
+  id        Int      @id @default(autoincrement()) // Tipe 1: Int (Primary Key)
+  title     String                                 // Tipe 2: String (Judul buku)
+  author    String                                 // Tipe 2: String (Penulis buku)
+  available Boolean  @default(true)              // Tipe 3: Boolean (Status tersedia)
+  createdAt DateTime @default(now())               // Tipe 4: DateTime (Waktu input)
+}
