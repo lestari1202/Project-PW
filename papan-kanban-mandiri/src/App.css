@@ -1,4 +1,3 @@
-/* src/App.css */
 body {
   margin: 0;
   font-family:
@@ -113,6 +112,12 @@ body {
 .badge-Rendah {
   background: #e0f2fe;
   color: #0369a1;
+}
+
+.galat {
+  color: #dc2626;
+  font-size: 12px;
+  margin: 6px 0 0;
 }
 
 .kosong {
