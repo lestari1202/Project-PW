@@ -31,6 +31,10 @@ function App() {
     setTransactions([...transactions, newItem]);
   };
 
+  const handleDeleteTransaction = (id) => {
+    setTransactions((prev) => prev.filter((item) => item.id !== id));
+  };
+
   const totalPemasukan = transactions
     .filter((item) => item.type === "Pemasukan")
     .reduce((acc, item) => acc + item.amount, 0);
@@ -111,9 +115,18 @@ function App() {
                 <span>
                   {item.title} ({item.category})
                 </span>
-                <span className={`badge badge-${item.type}`}>
-                  {item.type}: Rp {item.amount.toLocaleString("id-ID")}
-                </span>
+                <div className="baris">
+                  <span className={`badge badge-${item.type}`}>
+                    {item.type}: Rp {item.amount.toLocaleString("id-ID")}
+                  </span>
+                  <button
+                    type="button"
+                    className="tombol tombol-hapus"
+                    onClick={() => handleDeleteTransaction(item.id)}
+                  >
+                    Hapus
+                  </button>
+                </div>
               </li>
             ))
           )}
