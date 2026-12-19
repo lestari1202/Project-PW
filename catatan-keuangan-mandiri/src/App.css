@@ -38,10 +38,41 @@ body {
   font-size: 17px;
   color: #1b365d;
 }
+.ringkasan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.kartu-ringkasan {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+.kartu-ringkasan .label {
+  display: block;
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+.kartu-ringkasan .nilai {
+  font-size: 17px;
+  font-weight: bold;
+  color: #1b365d;
+}
+.kartu-ringkasan.masuk .nilai {
+  color: #166534;
+}
+.kartu-ringkasan.keluar .nilai {
+  color: #991b1b;
+}
 .baris {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+  align-items: center;
 }
 .input,
 .select {
@@ -71,7 +102,7 @@ body {
 .tombol-filter {
   background: #e5e7eb;
   color: #374151;
-  padding: 6px 12px;
+  padding: 7px 12px;
   font-size: 13px;
 }
 .tombol-filter.aktif {
@@ -115,4 +146,9 @@ body {
   color: #6b7280;
   font-style: italic;
   padding: 16px 0;
+}
+@media (max-width: 600px) {
+  .ringkasan-grid {
+    grid-template-columns: 1fr;
+  }
 }
