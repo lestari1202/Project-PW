@@ -17,7 +17,7 @@ Membangun aplikasi pencatatan keuangan pribadi berbasis React untuk mencatat tra
 - Menampilkan total pemasukan, total pengeluaran, dan sisa saldo.
 - Filter berdasarkan tipe (`"Semua"`, `"Pemasukan"`, `"Pengeluaran"`) serta pencarian judul secara case-insensitive.
 
-### Iterasi 3 (PR 3): Hapus Transaksi & Penyempurnaan Tampilan
+### Iterasi 3 (PR 3): Hapus Transaksi Immutable & Penyempurnaan UI
 
 - Tombol hapus pada setiap item transaksi dengan pembaruan state immutable.
 - Pesan kosong jika tidak ada transaksi yang sesuai filter/pencarian.
