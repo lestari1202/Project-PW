@@ -17,22 +17,34 @@ function App() {
           },
         ];
   });
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     localStorage.setItem("kanban-mandiri-tasks", JSON.stringify(tasks));
   }, [tasks]);
 
-  const handleAddTask = (newTask) => setTasks([...tasks, newTask]);
-  const handleToggleTask = (id) =>
+  const handleAddTask = (newTask) => {
+    setTasks([...tasks, newTask]);
+  };
+
+  const handleToggleTask = (id) => {
     setTasks(
       tasks.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t)),
     );
-  const handleDeleteTask = (id) => setTasks(tasks.filter((t) => t.id !== id));
+  };
+
+  const handleDeleteTask = (id) => {
+    setTasks(tasks.filter((t) => t.id !== id));
+  };
+
+  const filteredBySearch = tasks.filter((t) =>
+    t.title.toLowerCase().includes(searchQuery.trim().toLowerCase()),
+  );
 
   return (
     <div className="wadah">
       <header className="header-app">
-        <h1>Papan Kanban Praktikum Web</h1>
+        <h1>Papan Kanban Tugas Mandiri</h1>
         <p>Spec-Driven Vibe Coding, GitHub Workflow & Vercel</p>
       </header>
       <section className="kartu">
@@ -40,9 +52,18 @@ function App() {
         <TaskForm onAddTask={handleAddTask} />
       </section>
       <section className="kartu">
-        <h2>Daftar Tugas</h2>
+        <h2>Cari & Daftar Tugas</h2>
+        <div className="baris" style={{ marginBottom: "12px" }}>
+          <input
+            className="input"
+            type="text"
+            placeholder="Cari judul tugas..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+        </div>
         <TaskList
-          tasks={tasks}
+          tasks={filteredBySearch}
           onToggleTask={handleToggleTask}
           onDeleteTask={handleDeleteTask}
         />
